@@ -1,0 +1,15 @@
+services:
+  eventstream:
+    build: .
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9091:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - eventstream

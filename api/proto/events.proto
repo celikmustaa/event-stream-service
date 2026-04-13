@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package events;
+
+option go_package = "github.com/celikmustaa/event-stream-service/api/proto";
+
+message Event {
+  string match_id = 1;
+  int64 timestamp = 2; // Unix timestamp (ms or ns)
+  bytes payload = 3;   // The raw JSON payload or transformed binary data
+  int64 server_arrival_time = 4; // Unix timestamp when the server received it
+}
+
+message SubscriptionRequest {
+  repeated string match_ids = 1; // List of match IDs to subscribe to. Empty means all? Or none? Let's assume specific matches.
+}
+
+service EventStream {
+  rpc Subscribe(SubscriptionRequest) returns (stream Event);
+}
